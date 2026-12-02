@@ -33,7 +33,7 @@ class Payments extends Admin_Controller
      */
     public function index($page = 0)
     {
-        $this->mdl_payments->paginate(site_url('payments/index'), $page);
+        $this->mdl_payments->count_rows_separately()->paginate(site_url('payments/index'), $page);
         $payments = $this->mdl_payments->result();
 
         $this->layout->set(
