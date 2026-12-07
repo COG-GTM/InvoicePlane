@@ -29,8 +29,8 @@ Follow the instructions below to install InvoicePlane on your preferred platform
 - **Database:** MariaDB
 - **For Development:** Docker (recommended), Composer, Yarn/npm
   - `composer install` needs these PHP extensions on the host: `bcmath`, `curl`, `gd`, `mbstring`
-    and `xml` (with `dom`, `simplexml`, `xmlwriter`), plus `ctype`, `iconv` and `tokenizer`, which
-    most PHP builds include. The app itself also needs `mysqli`. See [Linux](#linux) for the
+    and `xml` (with `dom`, `simplexml`, `xmlwriter`), plus `ctype`, `filter`, `iconv`, `tokenizer`
+    and `zlib`, which most PHP builds include. The app itself also needs `mysqli`. See [Linux](#linux) for the
     Ubuntu/Debian packages.
   - `yarn install` needs **Node.js 20.19 or newer** (required by `sass`) and Yarn 1 (classic,
     `npm install -g yarn`). The `.node-version` file still says 18.20.4, which `yarn install`
