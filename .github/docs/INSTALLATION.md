@@ -28,6 +28,11 @@ Follow the instructions below to install InvoicePlane on your preferred platform
 - **PHP:** Version **8.2 or higher** (PHP 8.3 and 8.4 supported)
 - **Database:** MariaDB
 - **For Development:** Docker (recommended), Composer, Yarn/npm
+  - `composer install` needs these PHP extensions on the host: `bcmath`, `curl`, `gd`, `mbstring`,
+    `mysqli`, `xml`, `zip` (see [Linux](#linux) for the Ubuntu/Debian packages).
+  - `yarn install` needs **Node.js 20.19 or newer** (required by `sass`) and Yarn 1 (classic,
+    `npm install -g yarn`). The `.node-version` file still says 18.20.4, which `yarn install`
+    rejects with `The engine "node" is incompatible with this module`.
 
 ---
 
@@ -172,8 +177,10 @@ The **Workflow** phase covers your day-to-day development activities.
    ```
 
 4. **Run Linters** (before committing):
+   These commands rewrite files in place (Rector, `phpcbf` and Pint all apply their fixes),
+   so review `git diff` afterwards.
    ```bash
-   # Run all code quality checks
+   # Run all code quality fixers (rector, then phpcs, then pint)
    composer check
    
    # Or run individually
@@ -210,15 +217,15 @@ The **Workflow** phase covers your day-to-day development activities.
   - Install [Laravel Herd](https://herd.laravel.com/).
   - Place InvoicePlane files in the Herd sites directory.
   - Follow the standard installation steps.
-- **Manual Setup**: Install PHP 8.1+ via Homebrew and follow Linux instructions
+- **Manual Setup**: Install PHP 8.2+ via Homebrew and follow Linux instructions
 
 ### Linux
 - **Nginx + MariaDB + PHP Setup** (LEMP Stack):
   - Install required packages:
     ```bash
-    # Ubuntu/Debian
+    # Ubuntu 24.04+ / Debian 12+ (default repos ship PHP 8.2+)
     sudo apt-get update
-    sudo apt-get install nginx mariadb-server php8.1-fpm php8.1-mysql php8.1-mbstring php8.1-xml php8.1-curl
+    sudo apt-get install nginx mariadb-server composer php-fpm php-mysql php-mbstring php-xml php-curl php-bcmath php-gd php-zip
     ```
   - Configure Nginx to serve InvoicePlane (see Docker nginx config for reference)
   - Follow the [Development Workflow](#development-workflow) steps
