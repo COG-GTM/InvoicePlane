@@ -182,7 +182,7 @@ The **Workflow** phase covers your day-to-day development activities.
    These commands rewrite files in place (Rector, `phpcbf` and Pint all apply their fixes),
    so review `git diff` afterwards.
    ```bash
-   # Run all code quality fixers (rector, then phpcs, then pint)
+   # Run all code quality fixers (rector, then phpcs, then pint; stops at the first that fails)
    composer check
    
    # Or run individually
