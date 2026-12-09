@@ -75,6 +75,8 @@ expect_refused "TLS 1.1 refused" "protocol version" -tls1_1 -cipher DEFAULT:@SEC
 expect_refused "TLS 1.0 refused" "protocol version" -tls1 -cipher DEFAULT:@SECLEVEL=0
 expect_refused "TLS_AES_128_GCM_SHA256 refused" "handshake failure" -ciphersuites TLS_AES_128_GCM_SHA256
 expect_refused "TLS_CHACHA20_POLY1305_SHA256 refused" "handshake failure" -ciphersuites TLS_CHACHA20_POLY1305_SHA256
+expect_refused "TLS_AES_128_CCM_SHA256 refused" "handshake failure" -ciphersuites TLS_AES_128_CCM_SHA256
+expect_refused "TLS_AES_128_CCM_8_SHA256 refused" "handshake failure" -ciphersuites TLS_AES_128_CCM_8_SHA256 -cipher DEFAULT:@SECLEVEL=0
 expect_refused "classical X25519 refused" "handshake failure" -groups X25519
 expect_refused "classical P-256 refused" "handshake failure" -groups P-256
 
