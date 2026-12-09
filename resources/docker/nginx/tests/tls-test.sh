@@ -72,6 +72,7 @@ expect_ok "hybrid ML-KEM preferred when client sends a P-384 key share first" "g
 expect_ok "P-384 classical fallback accepted" "ECDH, secp384r1" -groups secp384r1
 expect_refused "TLS 1.2 refused" -tls1_2
 expect_refused "TLS 1.1 refused" -tls1_1 -cipher DEFAULT:@SECLEVEL=0
+expect_refused "TLS 1.0 refused" -tls1 -cipher DEFAULT:@SECLEVEL=0
 expect_refused "TLS_AES_128_GCM_SHA256 refused" -ciphersuites TLS_AES_128_GCM_SHA256
 expect_refused "TLS_CHACHA20_POLY1305_SHA256 refused" -ciphersuites TLS_CHACHA20_POLY1305_SHA256
 expect_refused "classical X25519 refused" -groups X25519
