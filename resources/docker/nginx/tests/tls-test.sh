@@ -68,6 +68,7 @@ expect_ok "CNSA 2.0 suite TLS_AES_256_GCM_SHA384 negotiated" "Ciphersuite: TLS_A
 expect_ok "hybrid ML-KEM group negotiated by default" "group: X25519MLKEM768"
 expect_ok "ML-KEM-1024 + P-384 hybrid group accepted (CNSA 2.0)" "group: SecP384r1MLKEM1024" -groups SecP384r1MLKEM1024
 expect_ok "X25519MLKEM768 hybrid group accepted (browsers)" "group: X25519MLKEM768" -groups X25519MLKEM768
+expect_ok "hybrid ML-KEM preferred when client sends a P-384 key share first" "group: SecP384r1MLKEM1024" -groups secp384r1:SecP384r1MLKEM1024
 expect_ok "P-384 classical fallback accepted" "ECDH, secp384r1" -groups secp384r1
 expect_refused "TLS 1.2 refused" -tls1_2
 expect_refused "TLS 1.1 refused" -tls1_1 -cipher DEFAULT:@SECLEVEL=0
