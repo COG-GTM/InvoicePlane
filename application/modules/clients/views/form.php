@@ -5,7 +5,7 @@ $itsCompany    = $this->mdl_clients->form_value('client_company') || $this->mdl_
 if ($req_einvoicing) {
     // eInvoicing panel
     $nb_users    = count($req_einvoicing->users);
-    $me          = $req_einvoicing->users[$_SESSION['user_id']]->show_table;
+    $me          = $req_einvoicing->users[current_user_id()]->show_table;
     $nb          = $req_einvoicing->show_table; // Of users in error
     $ln          = 'user' . (($nb ?: $nb_users) > 1 ? 's' : ''); // tweak 1 on more nb_users no ok
     $user_toggle = ($req_einvoicing->show_table ? ($me ? 'danger' : 'warning') : 'default') . ' ' . ($me ? '" aria-expanded="true' : '" collapsed" aria-expanded="false');

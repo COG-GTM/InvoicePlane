@@ -217,7 +217,7 @@ function get_req_fields_einvoice($client = null, $user_id = ''): object
 
     if (empty($user_id)) {
         // Init user in session (tricks to make it 1st)
-        $req_fields->users[$_SESSION['user_id']] = null;
+        $req_fields->users[current_user_id()] = null;
     }
 
     // $show_table = $c->einvoicing_empty_fields;

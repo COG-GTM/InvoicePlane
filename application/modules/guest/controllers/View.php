@@ -310,7 +310,7 @@ class View extends Base_Controller
         }
 
         // Require authentication as a guest user
-        if ( ! $this->session->userdata('user_id') || (int) $this->session->userdata('user_type') !== 2) {
+        if ( ! current_user_id() || current_user_type() !== 2) {
             show_error(trans('guest_account_denied'), 403);
         }
 
@@ -318,7 +318,7 @@ class View extends Base_Controller
         $this->load->model('user_clients/mdl_user_clients');
 
         // Get guest user's assigned clients
-        $user_clients_result = $this->mdl_user_clients->assigned_to($this->session->userdata('user_id'))->get()->result();
+        $user_clients_result = $this->mdl_user_clients->assigned_to(current_user_id())->get()->result();
         $user_clients        = [];
         foreach ($user_clients_result as $user_client) {
             $user_clients[$user_client->client_id] = $user_client->client_id;

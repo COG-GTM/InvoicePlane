@@ -89,21 +89,7 @@ class Mdl_Sessions extends CI_Model
                     return false;
                 }
 
-                $this->load->helper('ip_security');
-
-                $session_data = [
-                    'user_credential' => session_credential_fingerprint((string) $user->user_password),
-                    'user_type'       => $user->user_type,
-                    'user_id'         => $user->user_id,
-                    'user_name'       => $user->user_name,
-                    'user_email'      => $user->user_email,
-                    'user_company'    => $user->user_company,
-                    'user_language'   => $user->user_language ?? 'system',
-                ];
-
-                // Regenerate session ID on login to prevent session fixation attacks.
-                $this->session->sess_regenerate(true);
-                $this->session->set_userdata($session_data);
+                $this->start_user_session($user);
 
                 return true;
             }
@@ -117,6 +103,26 @@ class Mdl_Sessions extends CI_Model
         }
 
         return false;
+    }
+
+    /**
+     * Sign in the active user whose verified e-mail is in the validated claims of an OIDC ID token.
+     */
+    public function auth_oidc(string $id_token): bool
+    {
+        $claims = oidc_validated_claims($id_token);
+        if ($claims === null) {
+            return false;
+        }
+
+        $user = $this->db->where('user_email', $claims->email)->where('user_active', 1)->get('ip_users')->row();
+        if ( ! $user) {
+            return false;
+        }
+
+        $this->start_user_session($user, ['oidc_id_token' => $id_token]);
+
+        return true;
     }
 
     /**
@@ -178,6 +184,26 @@ class Mdl_Sessions extends CI_Model
         } catch (Exception $e) {
             log_message('error', 'Session invalidation failed for user ' . sanitize_for_logging((int) $user_id));
         }
+    }
+
+    private function start_user_session(object $user, array $extra = []): void
+    {
+        $this->load->helper('ip_security');
+
+        $session_data = [
+            'user_credential' => session_credential_fingerprint((string) $user->user_password),
+            'user_type'       => $user->user_type,
+            'user_id'         => $user->user_id,
+            'user_name'       => $user->user_name,
+            'user_email'      => $user->user_email,
+            'user_company'    => $user->user_company,
+            'user_language'   => $user->user_language ?? 'system',
+        ] + $extra;
+
+        // Regenerate session ID on login to prevent session fixation attacks.
+        $this->session->sess_regenerate(true);
+        $this->session->unset_userdata('oidc_id_token');
+        $this->session->set_userdata($session_data);
     }
 
     /**

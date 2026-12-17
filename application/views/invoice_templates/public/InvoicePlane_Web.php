@@ -25,9 +25,10 @@
 
                 <div class="btn-group">
 <?php
-if (isset($_SESSION['user_id'], $_SESSION['user_type'])) {
+$current_user_type = current_user_type();
+if ($current_user_type !== null) {
     ?>
-                    <a href="<?php echo site_url($_SESSION['user_type'] > 1 ? 'guest' : ''); ?>"
+                    <a href="<?php echo site_url($current_user_type > 1 ? 'guest' : ''); ?>"
                        class="btn btn-default" title="<?php _trans('dashboard'); ?>">
                         <i class="fa fa-dashboard"></i> <?php _trans('dashboard'); ?>
                     </a>

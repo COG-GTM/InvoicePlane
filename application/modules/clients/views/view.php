@@ -274,7 +274,7 @@ $title_tip = ' data-toggle="tooltip" data-placement="bottom" title="' . trans('e
 
 // For eInvoicing panel client (users)
 $nb_users    = count($req_einvoicing->users);
-$me          = $req_einvoicing->users[$_SESSION['user_id']]->show_table;
+$me          = $req_einvoicing->users[current_user_id()]->show_table;
 $nb          = $req_einvoicing->show_table;
 $ln          = 'user' . (($nb ?: $nb_users) > 1 ? 's' : ''); // tweak 1 on more nb_users no ok
 $user_toggle = ($req_einvoicing->show_table ? ($me ? 'danger' : 'warning') : 'default') . ' ' . ($me ? '" aria-expanded="true' : '" collapsed" aria-expanded="false');
@@ -359,7 +359,7 @@ if (($client->client_einvoicing_active ?? 0) && $user_fields_nook) {
     // Client ok! Show check fields user(s)
 ?>
                             <table class="einvoice-users-check table no-margin collapse<?php
-                                   echo $req_einvoicing->users[$_SESSION['user_id']]->einvoicing_empty_fields ? ' in" aria-expanded="true' : '" aria-expanded="false'; ?>"
+                                   echo $req_einvoicing->users[current_user_id()]->einvoicing_empty_fields ? ' in" aria-expanded="true' : '" aria-expanded="false'; ?>"
                             >
                                 <thead class="einvoice-users-check-lists">
                                     <tr><th colspan="3"><?php _trans('required_fields'); ?> (<?php _trans('user' . ($nb_users > 1 ? 's' : '')); ?>)</th></tr>
@@ -369,7 +369,7 @@ if (($client->client_einvoicing_active ?? 0) && $user_fields_nook) {
     // eInvoicing panel User(s) checks table
     foreach ($req_einvoicing->users as $uid => $user) {
         $ok = ! $user->einvoicing_empty_fields; // or ->show_table (inverse)
-        $tx = $ok ? 'success' : ($_SESSION['user_id'] == $uid ? 'danger' : 'warning');
+        $tx = $ok ? 'success' : (current_user_id() == $uid ? 'danger' : 'warning');
 ?>
                                 <tbody class="einvoice-user-check-lists">
                                     <tr class="text-<?php echo $tx; ?>">

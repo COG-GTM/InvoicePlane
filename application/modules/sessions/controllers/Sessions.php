@@ -37,6 +37,10 @@ class Sessions extends Base_Controller
 
     public function login()
     {
+        if (oidc_enabled()) {
+            redirect('sessions/oidc_login');
+        }
+
         $view_data = [
             'login_logo' => get_setting('login_logo'),
         ];
@@ -56,6 +60,43 @@ class Sessions extends Base_Controller
         }
 
         $this->load->view('session_login', $view_data);
+    }
+
+    /**
+     * OpenID Connect authorization-code login: redirects to OIDC_ISSUER, then signs in the user
+     * from the validated ID token claims on the callback.
+     */
+    public function oidc_login()
+    {
+        if ( ! oidc_enabled()) {
+            redirect('sessions/login');
+        }
+
+        $this->load->model('mdl_sessions');
+
+        // Reject callbacks without a pending sign-in before the client exchanges the code with the provider.
+        if ($this->input->get_post('code') !== null) {
+            $state = $this->session->userdata('openid_connect_state');
+            if ( ! is_string($state) || ! is_string($this->input->get_post('state')) || ! hash_equals($state, $this->input->get_post('state'))) {
+                show_error(trans('loginalert_credentials_incorrect'), 401);
+            }
+        }
+
+        try {
+            $client = oidc_client();
+            $client->authenticate();
+            $authenticated = $this->mdl_sessions->auth_oidc((string) $client->getIdToken());
+        } catch (Jumbojett\OpenIDConnectClientException|TypeError $e) {
+            $this->load->helper('file_security');
+            log_message('error', 'OIDC login failed: ' . sanitize_for_logging($e->getMessage()));
+            $authenticated = false;
+        }
+
+        if ( ! $authenticated) {
+            show_error(trans('loginalert_credentials_incorrect'), 401);
+        }
+
+        redirect((int) $this->session->userdata('user_type') === 2 ? 'guest' : 'dashboard');
     }
 
     public function logout()
