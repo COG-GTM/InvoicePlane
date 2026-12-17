@@ -135,6 +135,8 @@ Follow the three-phase development workflow outlined in [INSTALLATION.md](docs/I
    yarn install       # JavaScript dependencies
    yarn build         # Build frontend assets
    ```
+   These need the PHP extensions and Node.js version listed under
+   [Prerequisites](docs/INSTALLATION.md#prerequisites).
 
 3. **Configure Application** — only needed for `docker-compose.yml` below, and only if you want
    to set it up yourself (see Phase 2):
@@ -172,7 +174,7 @@ Access:
 1. **Make changes** to PHP or frontend files
 2. **Rebuild assets** if needed: `yarn build` or `grunt watch`
 3. **Test changes** at http://ivpl.local
-4. **Run linters**: `composer check`
+4. **Run linters**: `composer check` (applies fixes in place; review `git diff`)
 5. **Commit and push** your changes
 
 For detailed workflow instructions, see [INSTALLATION.md - Development Workflow](docs/INSTALLATION.md#development-workflow).
