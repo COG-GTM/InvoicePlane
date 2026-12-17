@@ -45,9 +45,15 @@ function oidc_enabled(): bool
 function oidc_client(): OpenIDConnectClient
 {
     $config = oidc_config();
+    if (parse_url($config['issuer'], PHP_URL_SCHEME) !== 'https' && ENVIRONMENT !== 'development') {
+        throw new Jumbojett\OpenIDConnectClientException('OIDC_ISSUER must use https');
+    }
+
     $client = new OpenIDConnectClient($config['issuer'], $config['client_id'], $config['client_secret']);
     $client->setRedirectURL(site_url('sessions/oidc_login'));
     $client->addScope(['openid', 'email', 'profile']);
+    // Re-authenticate at the provider so signing out of InvoicePlane is not undone by the provider's session.
+    $client->addAuthParam(['prompt' => 'login']);
 
     return $client;
 }
