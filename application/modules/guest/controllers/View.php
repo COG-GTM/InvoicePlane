@@ -56,7 +56,7 @@ class View extends Base_Controller
 
         $invoice = $invoice->row();
 
-        if ($this->session->userdata('user_type') != 1 && $invoice->invoice_status_id == 2) {
+        if (current_user_type() !== 1 && $invoice->invoice_status_id == 2) {
             $this->mdl_invoices->mark_viewed($invoice->invoice_id);
         }
 
@@ -182,7 +182,7 @@ class View extends Base_Controller
 
         $quote = $quote->row();
 
-        if ($this->session->userdata('user_type') != 1 && $quote->quote_status_id == 2) {
+        if (current_user_type() !== 1 && $quote->quote_status_id == 2) {
             $this->mdl_quotes->mark_viewed($quote->quote_id);
         }
 
