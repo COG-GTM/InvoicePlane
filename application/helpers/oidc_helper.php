@@ -53,7 +53,7 @@ function oidc_client(): OpenIDConnectClient
     $client->setRedirectURL(site_url('sessions/oidc_login'));
     $client->addScope(['openid', 'email', 'profile']);
     // Re-authenticate at the provider so signing out of InvoicePlane is not undone by the provider's session.
-    $client->addAuthParam(['prompt' => 'login']);
+    $client->addAuthParam(['max_age' => '0']);
 
     return $client;
 }
