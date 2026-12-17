@@ -9,7 +9,7 @@ function json_parse(data, debug) {
     try {
         response = JSON.parse(data);
     } catch (e) {
-        var plus = '<h3>⚠ Parse JSON error! <a href="#js-error" data-toggle="collapse" class="btn btn-default">🛈</a></h3><div class="collapse" id="js-error">' + data + '</div>';
+        const plus = '<h3>⚠ Parse JSON error! <a href="#js-error" data-toggle="collapse" class="btn btn-default">🛈</a></h3><div class="collapse" id="js-error">' + data + '</div>';
         setTimeout(function() {
             if($('#content .alert-danger').length) {
                 $('#content .alert-danger').prepend(plus);
@@ -25,7 +25,7 @@ function json_parse(data, debug) {
 
 // Insert text into textarea at Caret Position
 function insert_at_caret(areaId, text) {
-    var txtarea = document.getElementById(areaId),
+    let txtarea = document.getElementById(areaId),
         scrollPos = txtarea.scrollTop,
         strPos = 0,
         br = ((txtarea.selectionStart || txtarea.selectionStart === '0') ?
@@ -41,7 +41,7 @@ function insert_at_caret(areaId, text) {
         strPos = txtarea.selectionStart;
     }
 
-    var front = (txtarea.value).substring(0, strPos),
+    const front = (txtarea.value).substring(0, strPos),
         back = (txtarea.value).substring(strPos, txtarea.value.length);
 
     txtarea.value = front + text + back;
@@ -91,24 +91,24 @@ function encodeHtml(str) {
 function sanitize_email_template_html(html) {
     // Create a detached container to parse and sanitize HTML in an isolated context.
     // Using DOMParser prevents immediate script execution during parsing.
-    var parser = new DOMParser();
+    const parser = new DOMParser();
     // `html` is sanitized by the tag/attribute allowlist and cleanNode() below;
     // no innerHTML assignment is made on the result — nodes are imported via importNode().
-    var doc = parser.parseFromString(html || '', 'text/html'); // lgtm[js/xss-through-dom]
-    var temp = doc.body;
+    const doc = parser.parseFromString(html || '', 'text/html'); // lgtm[js/xss-through-dom]
+    const temp = doc.body;
     
     // List of allowed tags (only safe formatting tags)
-    var allowedTags = ['b', 'strong', 'em', 'i', 'p', 'br', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 
+    const allowedTags = ['b', 'strong', 'em', 'i', 'p', 'br', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 
                        'code', 'pre', 'hr', 'span', 'div', 'a', 'ul', 'ol', 'li', 
                        'table', 'tr', 'td', 'th', 'thead', 'tbody'];
     
     // List of allowed attributes (only safe, non-executable attributes)
     // Note: 'style' attribute removed to prevent CSS-based attacks
-    var allowedAttrs = ['class', 'href', 'title', 'alt', 'target'];
+    const allowedAttrs = ['class', 'href', 'title', 'alt', 'target'];
     
     // Recursively clean all elements
     function cleanNode(node) {
-        var tagName = node.tagName ? node.tagName.toLowerCase() : null;
+        const tagName = node.tagName ? node.tagName.toLowerCase() : null;
         
         // Remove script, object, embed, and iframe tags that could execute code
         if (tagName && (tagName === 'script' || tagName === 'object' || 
@@ -119,7 +119,7 @@ function sanitize_email_template_html(html) {
         
         // Remove disallowed tags (keep their content)
         if (tagName && allowedTags.indexOf(tagName) === -1) {
-            var parent = node.parentNode;
+            const parent = node.parentNode;
             while (node.firstChild) {
                 parent.insertBefore(node.firstChild, node);
             }
@@ -129,11 +129,11 @@ function sanitize_email_template_html(html) {
         
         // Remove dangerous attributes from allowed tags
         if (node.attributes) {
-            var attrsToRemove = [];
-            for (var i = 0; i < node.attributes.length; i++) {
-                var attr = node.attributes[i];
-                var attrNameLower = attr.name.toLowerCase();
-                var attrValue = attr.value.toLowerCase().trim();
+            const attrsToRemove = [];
+            for (let i = 0; i < node.attributes.length; i++) {
+                const attr = node.attributes[i];
+                const attrNameLower = attr.name.toLowerCase();
+                const attrValue = attr.value.toLowerCase().trim();
                 
                 // Remove event handlers (onclick, onload, etc.)
                 if (attrNameLower.indexOf('on') === 0) {
@@ -157,7 +157,7 @@ function sanitize_email_template_html(html) {
         }
         
         // Recursively clean child nodes
-        var children = Array.from(node.childNodes);
+        const children = Array.from(node.childNodes);
         children.forEach(function(child) {
             if (child.nodeType === 1) { // Element node
                 cleanNode(child);
@@ -183,9 +183,9 @@ function sanitize_email_template_html(html) {
  */
 function decodeHtmlEntities(text) {
     // Unicode constants for validation (using JavaScript camelCase convention)
-    var maxUnicodeCodepoint = 0x10FFFF;
-    var surrogateMin = 0xD800;
-    var surrogateMax = 0xDFFF;
+    const maxUnicodeCodepoint = 0x10FFFF;
+    const surrogateMin = 0xD800;
+    const surrogateMax = 0xDFFF;
     
     /**
      * Check if a codepoint is valid Unicode and not in the surrogate pair range
@@ -196,7 +196,7 @@ function decodeHtmlEntities(text) {
     }
     
     // Map of HTML entities to their character equivalents
-    var entities = {
+    const entities = {
         '&amp;': '&',
         '&lt;': '<',
         '&gt;': '>',
@@ -207,8 +207,8 @@ function decodeHtmlEntities(text) {
     };
     
     // Replace known entities
-    var decoded = text;
-    for (var entity in entities) {
+    let decoded = text;
+    for (const entity in entities) {
         if (entities.hasOwnProperty(entity)) {
             decoded = decoded.split(entity).join(entities[entity]);
         }
@@ -217,7 +217,7 @@ function decodeHtmlEntities(text) {
     // Handle decimal numeric entities (&#123;) with bounds checking
     // Use String.fromCodePoint for proper Unicode support including supplementary planes
     decoded = decoded.replace(/&#(\d+);/g, function(match, dec) {
-        var code = parseInt(dec, 10);
+        const code = parseInt(dec, 10);
         if (isValidUnicodeCodepoint(code)) {
             // Use fromCodePoint if available (modern browsers), fallback to fromCharCode
             if (String.fromCodePoint) {
@@ -231,7 +231,7 @@ function decodeHtmlEntities(text) {
     // Handle hexadecimal numeric entities (&#xAB;) with bounds checking
     // Use String.fromCodePoint for proper Unicode support including supplementary planes
     decoded = decoded.replace(/&#x([0-9A-Fa-f]+);/g, function(match, hex) {
-        var code = parseInt(hex, 16);
+        const code = parseInt(hex, 16);
         if (isValidUnicodeCodepoint(code)) {
             // Use fromCodePoint if available (modern browsers), fallback to fromCharCode
             if (String.fromCodePoint) {
@@ -246,12 +246,12 @@ function decodeHtmlEntities(text) {
 }
 
 function update_email_template_preview() {
-    var rawHtml = $('.email-template-body').val();
-    var iframe = $('#email-template-preview')[0];
+    const rawHtml = $('.email-template-body').val();
+    const iframe = $('#email-template-preview')[0];
     
     // Initialize iframe with a proper HTML document if needed
     if (iframe && iframe.contentDocument) {
-        var iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+        const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
         
         // If the iframe doesn't have a proper document structure, create one
         if (!iframeDoc.body) {
@@ -267,7 +267,7 @@ function update_email_template_preview() {
 
 // Insert HTML tags into textarea
 function insert_html_tag(tag_type, destination_id) {
-    var text, sel, text_area, selectedText, startPos, endPos, replace, replaceText, len;
+    let text, sel, text_area, selectedText, startPos, endPos, replace, replaceText, len;
     switch (tag_type) {
         case 'text-bold':
             text = ['<b>', '</b>'];
@@ -391,7 +391,7 @@ const csrf_token_name = document.querySelector('meta[name="csrf_token_name"]').g
 // The server rotates this value on each page load and POST (And It's updated by ajaxComplete) - since v1.7.2
 const csrf_meta = document.querySelector('meta[name="csrf_token_value"]');
 // Get CSRF token value from meta tag (became false when meta tag missing)
-var csrf_token_value = csrf_meta ? csrf_meta.getAttribute('content') : false;
+let csrf_token_value = csrf_meta ? csrf_meta.getAttribute('content') : false;
 
 $(function () {
     // Automatic CSRF protection for all jQuery POST requests
@@ -430,10 +430,10 @@ $(function () {
     $.fn.select2.defaults.set('selectionCssClass', ':all:');
 
     // Correct the height of the content area
-    var $content = $('#content'),
+    const $content = $('#content'),
         $html = $('html');
 
-    var documentHeight = $html.outerHeight(),
+    const documentHeight = $html.outerHeight(),
         navbarHeight = $('.navbar').outerHeight(),
         headerbarHeight = $('#headerbar').outerHeight(),
         submenuHeight = $('#submenu').outerHeight(),
@@ -456,12 +456,12 @@ $(function () {
     // Select2 for all multiple select inputs (customs)
     $('select.multiple-select').select2()
     .on('select2:select', function (e) {
-        var $element = $(e.params.data.element);
+        const $element = $(e.params.data.element);
         if($element.val() == '') { // none selected
             $(this).val('').trigger('change.select2'); // reset all & set to none
         }
         else {
-            var vals = $(this).select2('val'); // options (array)
+            const vals = $(this).select2('val'); // options (array)
             if(vals.length && vals[0] == '') { // have none inside
                 $(this).val(vals.slice(1)).trigger('change.select2'); // remove none & set
             }
@@ -475,7 +475,7 @@ $(function () {
     });
 
     // Enable clipboard toggles
-    var clipboards = new ClipboardJS('.to-clipboard');
+    const clipboards = new ClipboardJS('.to-clipboard');
 
     // Keep track of the last "taggable" input/textarea
     $('.taggable').on('focus', function () {
@@ -484,7 +484,7 @@ $(function () {
 
     // Template Tag handling
     $('.tag-select').select2().on('change', function (event) {
-        var select = $(event.currentTarget);
+        const select = $(event.currentTarget);
         // Add the tag to the field
         if (typeof window.lastTaggableClicked !== 'undefined') {
             insert_at_caret(window.lastTaggableClicked.id, select.val());
@@ -497,13 +497,13 @@ $(function () {
 
     // HTML tags to email templates textarea
     $('.html-tag').click(function () {
-        var tag_type = $(this).data('tagType');
-        var body_id = $('.email-template-body').attr('id');
+        const tag_type = $(this).data('tagType');
+        const body_id = $('.email-template-body').attr('id');
         insert_html_tag(tag_type, body_id);
     });
 
     // Email Template Preview handling
-    var email_template_body_id = $('.email-template-body').attr('id');
+    const email_template_body_id = $('.email-template-body').attr('id');
 
     if ($('#email_template_preview').empty()) {
         update_email_template_preview();
@@ -561,10 +561,10 @@ $(function () {
         close_loader();
     });
 
-    var password_input = $('.passwordmeter-input');
+    const password_input = $('.passwordmeter-input');
     if (password_input) {
         password_input.on('input', function(){
-            var strength = zxcvbn(password_input.val());
+            const strength = zxcvbn(password_input.val());
 
             $('.passmeter-2, .passmeter-3').hide();
             if (strength.score === 4) {
