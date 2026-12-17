@@ -24,8 +24,7 @@ class Mdl_Payments extends Response_Model
 
     public function default_select()
     {
-        $this->db->select('
-            SQL_CALC_FOUND_ROWS
+        $this->db->select($this->found_rows_select() . '
             ip_payment_methods.*,
             ip_invoice_amounts.*,
             ip_clients.client_name,

@@ -114,6 +114,9 @@ class MY_Model extends CI_Model
     /** @var array */
     public $filter = [];
 
+    /** @var bool */
+    protected $count_separately = false;
+
     /** @var string */
     protected $default_validation_rules = 'validation_rules';
 
@@ -181,10 +184,21 @@ class MY_Model extends CI_Model
         $this->set_defaults();
         $this->run_filters();
 
-        $this->db->limit($per_page, $this->offset);
-        $this->query = $this->db->get($this->table);
+        $this->db->from($this->table);
 
-        $this->total_rows      = $this->db->query('SELECT FOUND_ROWS() AS num_rows')->row()->num_rows;
+        if ($this->count_separately) {
+            $this->total_rows = $this->db->count_all_results('', false);
+        }
+
+        $this->db->limit($per_page, $this->offset);
+        $this->query = $this->db->get();
+
+        if ( ! $this->count_separately) {
+            $this->total_rows = $this->db->query('SELECT FOUND_ROWS() AS num_rows')->row()->num_rows;
+        }
+
+        $this->count_separately = false;
+
         $this->total_pages     = ceil($this->total_rows / $per_page);
         $this->previous_offset = $this->offset - $per_page;
         $this->next_offset     = $this->offset + $per_page;
@@ -204,6 +218,20 @@ class MY_Model extends CI_Model
         $this->pagination->initialize($config);
 
         $this->page_links = $this->pagination->create_links();
+    }
+
+    /**
+     * Make the next paginate() count with a separate COUNT(*) instead of FOUND_ROWS().
+     * Cheaper for unfiltered lists, where the LIMIT query can stop early;
+     * the model's default_select() should start with found_rows_select().
+     *
+     * @return $this
+     */
+    public function count_rows_separately()
+    {
+        $this->count_separately = true;
+
+        return $this;
     }
 
     /**
@@ -451,6 +479,11 @@ class MY_Model extends CI_Model
     public function set_id($id)
     {
         $this->id = $id;
+    }
+
+    protected function found_rows_select(): string
+    {
+        return $this->count_separately ? '' : 'SQL_CALC_FOUND_ROWS ';
     }
 
     /**
