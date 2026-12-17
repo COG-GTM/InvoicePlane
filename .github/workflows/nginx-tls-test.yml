@@ -1,0 +1,29 @@
+name: Nginx TLS Policy Test
+
+# Checks the nginx image's TLS policy (TLS 1.3 only, CNSA 2.0 suite, hybrid ML-KEM / P-384
+# key exchange) with resources/docker/nginx/tests/tls-test.sh.
+
+on:
+  push:
+    branches: [develop]
+    paths:
+      - 'resources/docker/nginx/**'
+      - '.github/workflows/nginx-tls-test.yml'
+  pull_request:
+    paths:
+      - 'resources/docker/nginx/**'
+      - '.github/workflows/nginx-tls-test.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tls-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Run TLS policy test
+        run: resources/docker/nginx/tests/tls-test.sh
