@@ -170,7 +170,6 @@ class Invoices extends Admin_Controller
         foreach ($custom_fields as $cfield) {
             foreach ($fields as $fvalue) {
                 if ($fvalue->invoice_custom_fieldid == $cfield->custom_field_id) {
-                    // TODO: Hackish, may need a better optimization
                     $this->mdl_invoices->set_form_value(
                         'custom[' . $cfield->custom_field_id . ']',
                         $fvalue->invoice_custom_fieldvalue

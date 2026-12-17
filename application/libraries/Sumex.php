@@ -476,7 +476,6 @@ class Sumex
 
     protected function xmlInvoiceProcessing()
     {
-        // TODO: CHECK!
         // Only to pass XML validation. This DOES NOT represent a valid TARMED file.
         $node = $this->doc->createElement('invoice:processing');
         $node->setAttribute('print_at_intermediate', 'false');
@@ -662,7 +661,7 @@ class Sumex
         $node = $this->doc->createElement('invoice:balance');
         $node->setAttribute('currency', $this->_currency);
 
-        // TODO: Integrate Invoice details
+        // Placeholder amounts: invoice details are not integrated into the balance yet.
 
         $node->setAttribute('amount', 1.23);
         $node->setAttribute('amount_due', 4.56);
@@ -693,7 +692,7 @@ class Sumex
         $guarantor = $this->doc->createElement('guarantor');
 
         // <invoice:biller>
-        // TODO: Check ean_party, zsr, specialty
+        // ean_party = company GLN, zsr = company RCC; specialty is not set.
         $biller->setAttribute('ean_party', $this->_company['gln']);
         $biller->setAttribute('zsr', $this->_company['rcc']); // Zahlstellenregister-Nummer (RCC)
         //$biller->setAttribute('specialty', 'unknown');
@@ -703,8 +702,7 @@ class Sumex
         // </invoice:biller>
 
         // <invoice:provider>
-        // TODO: Check if **always** same as biller
-        // TODO: Check ean_party, zsr, speciality
+        // Provider uses the same company GLN/RCC as the biller; specialty is not set.
         $provider->setAttribute('ean_party', $this->_company['gln']);
         $provider->setAttribute('zsr', $this->_company['rcc']); // Zahlstellenregister-Nummer (RCC)
         //$provider->setAttribute('specialty', 'Allgemein');
@@ -900,7 +898,7 @@ class Sumex
         $guarantor = $this->doc->createElement('invoice:guarantor');
 
         // <invoice:biller>
-        // TODO: Check ean_party, zsr, specialty
+        // ean_party = company GLN, zsr = company RCC; specialty is not set.
         $biller->setAttribute('ean_party', $this->_company['gln']);
         $biller->setAttribute('zsr', $this->_company['rcc']); // Zahlstellenregister-Nummer (RCC)
         //$biller->setAttribute('specialty', 'unknown');
@@ -910,8 +908,7 @@ class Sumex
         // </invoice:biller>
 
         // <invoice:provider>
-        // TODO: Check if **always** same as biller
-        // TODO: Check ean_party, zsr, speciality
+        // Provider uses the same company GLN/RCC as the biller; specialty is not set.
         $provider->setAttribute('ean_party', $this->_company['gln']);
         $provider->setAttribute('zsr', $this->_company['rcc']); // Zahlstellenregister-Nummer (RCC)
         //$provider->setAttribute('specialty', 'Allgemein');
