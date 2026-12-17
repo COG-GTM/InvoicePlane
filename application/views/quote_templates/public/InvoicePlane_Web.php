@@ -23,14 +23,15 @@
         <div class="webpreview-header">
                 <h2><?php _trans('quote'); ?>&nbsp;<?php echo htmlsc($quote->quote_number); ?></h2>
             <div class="btn-group">
-                <?php if (isset($_SESSION['user_id'], $_SESSION['user_type'])) { ?>
-                    <a href="<?php echo site_url($_SESSION['user_type'] > 1 ? 'guest' : ''); ?>"
+                <?php $current_user_type = current_user_type(); ?>
+                <?php if ($current_user_type !== null) { ?>
+                    <a href="<?php echo site_url($current_user_type > 1 ? 'guest' : ''); ?>"
                        class="btn btn-default" title="<?php _trans('dashboard'); ?>">
                         <i class="fa fa-dashboard"></i> <?php _trans('dashboard'); ?>
                     </a>
                 <?php } ?>
                 <?php if (in_array($quote->quote_status_id, [2, 3])) { ?>
-                    <?php if (isset($_SESSION['user_id'], $_SESSION['user_type']) && (int) $_SESSION['user_type'] === 2) { ?>
+                    <?php if ($current_user_type === 2) { ?>
                         <form method="post" action="<?php echo site_url('guest/view/approve_quote/' . $quote_url_key); ?>" style="display: inline;">
                             <?php _csrf_field(); ?>
                             <button type="submit" class="btn btn-success">

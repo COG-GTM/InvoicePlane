@@ -51,6 +51,14 @@ SESS_TABLE_NAME=ip_sessions
 # Destroy the old session ID after regeneration — prevents session fixation attacks.
 SESS_REGENERATE_DESTROY=true
 
+# OpenID Connect sign-in. When all three are set, users sign in through the provider and
+# their identity comes from the validated ID token claims (verified e-mail matched to an
+# active InvoicePlane user). Leave empty to keep the password login.
+# OIDC_ISSUER=https://idp.example.com/realms/invoiceplane
+# OIDC_CLIENT_ID=
+# OIDC_CLIENT_SECRET=
+# Redirect URI to register with the provider: <IP_URL>/index.php/sessions/oidc_login
+
 # Set this setting to 'true' if you want to disable the setup for security purposes
 DISABLE_SETUP=false
 

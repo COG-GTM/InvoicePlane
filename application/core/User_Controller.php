@@ -31,6 +31,12 @@ class User_Controller extends Base_Controller
             redirect('sessions/login');
         }
 
+        // With OIDC configured, the request must carry a valid OIDC identity for the same user.
+        if (oidc_enabled() && current_user_id() !== (int) $this->session->userdata('user_id')) {
+            session_destroy();
+            redirect('sessions/oidc_login');
+        }
+
         // The session-based check above trusts the snapshot taken at login and
         // does not notice a role change (e.g. an administrator downgraded to a
         // guest) or a deactivated account applied by another administrator. To
