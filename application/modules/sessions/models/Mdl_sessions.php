@@ -115,8 +115,8 @@ class Mdl_Sessions extends CI_Model
             return false;
         }
 
-        $user = $this->db->where('user_email', $claims->email)->get('ip_users')->row();
-        if ( ! $user || (int) $user->user_active !== 1) {
+        $user = $this->db->where('user_email', $claims->email)->where('user_active', 1)->get('ip_users')->row();
+        if ( ! $user) {
             return false;
         }
 
