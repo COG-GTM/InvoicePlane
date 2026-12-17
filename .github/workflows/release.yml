@@ -403,6 +403,7 @@ jobs:
             -x "phpstan.neon" \
             -x "phpstan-baseline.neon" \
             -x "pint.json" \
+            -x "sonar-project.properties" \
             -x "rector.php" \
             -x ".editorconfig" \
             -x ".prettierrc" \
