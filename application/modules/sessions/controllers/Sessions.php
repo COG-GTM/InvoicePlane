@@ -74,6 +74,14 @@ class Sessions extends Base_Controller
 
         $this->load->model('mdl_sessions');
 
+        // Reject callbacks without a pending sign-in before the client exchanges the code with the provider.
+        if ($this->input->get('code') !== null) {
+            $state = $this->session->userdata('openid_connect_state');
+            if ( ! is_string($state) || ! is_string($this->input->get('state')) || ! hash_equals($state, $this->input->get('state'))) {
+                show_error(trans('loginalert_credentials_incorrect'), 401);
+            }
+        }
+
         try {
             $client = oidc_client();
             $client->authenticate();
