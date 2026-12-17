@@ -86,7 +86,7 @@ class Sessions extends Base_Controller
             $client = oidc_client();
             $client->authenticate();
             $authenticated = $this->mdl_sessions->auth_oidc((string) $client->getIdToken());
-        } catch (Jumbojett\OpenIDConnectClientException $e) {
+        } catch (Jumbojett\OpenIDConnectClientException|TypeError $e) {
             $this->load->helper('file_security');
             log_message('error', 'OIDC login failed: ' . sanitize_for_logging($e->getMessage()));
             $authenticated = false;
