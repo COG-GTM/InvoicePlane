@@ -139,7 +139,12 @@ function current_user_id(): ?int
         return $identity ? (int) $identity->user_id : null;
     }
 
-    $user_id = get_instance()->session->userdata('user_id');
+    $session = get_instance()->session;
+    if ($session->userdata('oidc_id_token')) {
+        return null;
+    }
+
+    $user_id = $session->userdata('user_id');
 
     return $user_id ? (int) $user_id : null;
 }
@@ -155,7 +160,12 @@ function current_user_type(): ?int
         return $identity ? (int) $identity->user_type : null;
     }
 
-    $user_type = get_instance()->session->userdata('user_type');
+    $session = get_instance()->session;
+    if ($session->userdata('oidc_id_token')) {
+        return null;
+    }
+
+    $user_type = $session->userdata('user_type');
 
     return $user_type ? (int) $user_type : null;
 }
