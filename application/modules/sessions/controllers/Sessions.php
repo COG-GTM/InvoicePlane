@@ -75,9 +75,9 @@ class Sessions extends Base_Controller
         $this->load->model('mdl_sessions');
 
         // Reject callbacks without a pending sign-in before the client exchanges the code with the provider.
-        if ($this->input->get('code') !== null) {
+        if ($this->input->get_post('code') !== null) {
             $state = $this->session->userdata('openid_connect_state');
-            if ( ! is_string($state) || ! is_string($this->input->get('state')) || ! hash_equals($state, $this->input->get('state'))) {
+            if ( ! is_string($state) || ! is_string($this->input->get_post('state')) || ! hash_equals($state, $this->input->get_post('state'))) {
                 show_error(trans('loginalert_credentials_incorrect'), 401);
             }
         }
